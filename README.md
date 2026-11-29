@@ -131,14 +131,12 @@ Every placeholder is rendered visibly on the page, in square brackets, inside
 an element with a `data-placeholder` attribute. List them with
 `python tools/check_site.py`.
 
-Blocking (the release check fails while they remain):
-
-| Key | Meaning | Pages |
-|---|---|---|
-| `postal-address` | Postal address for correspondence | privacy |
-| `governing-law` | Applicable law and jurisdiction (after legal review) | terms |
-| `liability-clause` | Limitation-of-liability clause (after legal review) | terms |
-| `deletion-path` | Exact steps inside the app's parent area | data-deletion |
+Blocking: none left. Postal address was dropped (contact is by email only),
+and the governing-law, liability and deletion wording follow the owner's
+existing Doukkany site. The legal pages are still unreviewed drafts and keep
+their banner and `noindex`. The in-app deletion path written on
+`data-deletion.html` (parent area → privacy and data → delete all data) must
+be kept identical to the app.
 
 Pending the app release (allowed on a pre-launch site, must be replaced with
 real content when it exists):
