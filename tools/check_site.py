@@ -20,7 +20,7 @@ What is checked (see README.md for the reasons):
   * sitemap.xml and robots.txt are consistent with the pages
   * SVG files contain no text, scripts or external references
   * text colour pairs from the stylesheet meet WCAG AA (4.5:1)
-  * the Pages workflow is manual-only (workflow_dispatch)
+  * the Pages workflow is triggered only by push or workflow_dispatch
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 # Expected public base URL once publication is authorized (GitHub Pages
 # project site). Canonical links, og:url, sitemap and robots.txt use it.
-BASE_URL = "https://dzstoredzd.github.io/math-treasures-site/"
+BASE_URL = "https://yousoft.site/math-treasures-site/"
 
 REQUIRED_PAGES = [
     "index.html",
@@ -828,9 +828,10 @@ def check_workflows() -> None:
             found = re.match(r"^  ([A-Za-z_]+)\s*:", line)
             if found:
                 triggers.append(found.group(1))
-    if triggers != ["workflow_dispatch"]:
+    allowed = {"push", "workflow_dispatch"}
+    if not triggers or not set(triggers) <= allowed:
         err(".github/workflows/pages.yml",
-            f"deployment must be triggered only by workflow_dispatch until publication is authorized (found: {triggers})")
+            f"deployment may be triggered only by push (to main) or workflow_dispatch (found: {triggers})")
     text = "\n".join(lines)
     for action in ("actions/configure-pages@", "actions/upload-pages-artifact@", "actions/deploy-pages@"):
         if action not in text:

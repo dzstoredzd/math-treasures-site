@@ -1,26 +1,15 @@
-name: Deploy to GitHub Pages (manual)
+name: Deploy to GitHub Pages
 
-# PUBLICATION GATE — READ BEFORE EDITING
-#
-# This workflow publishes the site to GitHub Pages. It is triggered ONLY by
-# hand (workflow_dispatch). Do NOT add `push`, `pull_request`, `schedule` or
-# any other automatic trigger until the owner has explicitly authorized
-# publication. tools/check_site.py fails if another trigger is added here.
-#
-# Before the first run the owner must also:
-#   1. enable Pages for the repository (Settings > Pages > Source: GitHub Actions);
-#   2. resolve every blocking placeholder (operator identity, support contact,
-#      legal dates and clauses) - the release check below refuses to deploy
-#      while any of them remains;
-#   3. have the legal drafts reviewed, or accept publishing them as drafts
-#      (they stay noindex and keep their banner either way).
+# The owner authorized publication and enabled Pages on 2026-11-29.
+# The site is deployed on every push to `main` and can also be started by
+# hand. It is a pre-launch site: the legal pages stay drafts (banner +
+# noindex) and the remaining placeholders stay visible until the owner
+# supplies the operator identity, support contact and legal clauses.
+# The checker runs before every deployment and blocks it on any failure.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      confirm:
-        description: 'Type PUBLISH to confirm the owner has authorized publication'
-        required: true
-        default: ''
 
 permissions:
   contents: read
@@ -33,15 +22,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Require explicit confirmation
-        env:
-          CONFIRM: ${{ inputs.confirm }}
-        run: |
-          if [ "$CONFIRM" != "PUBLISH" ]; then
-            echo "::error::Publication not confirmed. Re-run and type PUBLISH only if the owner has authorized it."
-            exit 1
-          fi
-
       - name: Check out
         uses: actions/checkout@v7
 
@@ -50,8 +30,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Check the site (release mode)
-        run: python tools/check_site.py --release
+      - name: Check the site
+        run: python tools/check_site.py
 
       - name: Collect the published files
         run: |

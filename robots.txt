@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dzstoredzd.github.io/math-treasures-site/sitemap.xml
+Sitemap: https://yousoft.site/math-treasures-site/sitemap.xml

@@ -5,9 +5,10 @@ offline-first maths adventure game for Algerian Grade 5 primary pupils.
 It presents the product honestly, summarises the curriculum scope, and hosts
 the support, privacy, terms and data-deletion pages.
 
-> **Status: NOT published.** The app is in development and is not released.
-> GitHub Pages is **not enabled** for this repository, and the deployment
-> workflow is manual-only until the owner authorizes publication.
+> **Status: pre-launch site, published on GitHub Pages** (authorized by the
+> owner on 2026-11-29). The app itself is in development and is not released.
+> The legal pages are drafts (`noindex`, draft banner) and several
+> placeholders are still visible; see the list at the end of this file.
 
 ## What is in this repository
 
@@ -22,7 +23,7 @@ the support, privacy, terms and data-deletion pages.
 | `sitemap.xml`, `robots.txt`, `.nojekyll` | Metadata for the expected Pages URL |
 | `tools/check_site.py` | Static checker (Python standard library only) |
 | `.github/workflows/ci.yml` | Runs the checker; manual only (`workflow_dispatch`), never on push or pull request |
-| `.github/workflows/pages.yml` | Manual-only GitHub Pages deployment |
+| `.github/workflows/pages.yml` | GitHub Pages deployment on every push to `main` (and by hand) |
 
 Plain HTML, one CSS file, one small JS file. No framework, no build step, no
 analytics, no cookies, no third-party requests. The header, navigation and
@@ -39,7 +40,7 @@ python -m http.server 8000
 
 Then open <http://localhost:8000/>. All links and asset references are
 relative, so the site also works from a sub-path
-(`https://dzstoredzd.github.io/math-treasures-site/`).
+(`https://yousoft.site/math-treasures-site/`).
 
 ## Checks
 
@@ -56,8 +57,8 @@ without `noindex` or without its banner; forbidden content (store links,
 currency amounts, claims of ministry approval or legal compliance,
 testimonials, ratings, trackers); bracketed placeholder text that is not
 marked with `data-placeholder`; sitemap entries that do not match the pages;
-text baked into SVG files; text colour pairs below WCAG AA; and any automatic
-trigger on the deployment workflow. It prints the list of remaining
+text baked into SVG files; text colour pairs below WCAG AA; and any trigger
+other than push or manual start on the deployment workflow. It prints the list of remaining
 placeholders on every run.
 
 The checker cannot judge pictures. Every new illustration must be reviewed by
@@ -65,31 +66,27 @@ a person against the art rule: no visible facial features on any human,
 animal or object, no characters with faces, no real banknotes, no text inside
 images, original work only.
 
-## Deployment and the authorization gate
+## Deployment
 
-Nothing is deployed automatically. Publication requires, in this order:
+The owner authorized publication on 2026-11-29. `pages.yml` deploys the site
+on every push to `main` (and can be started by hand from the Actions tab). It
+runs `tools/check_site.py` first and deploys nothing if the checker fails. Only
+the site files are published (`*.html`, `assets/`, `favicon.svg`,
+`robots.txt`, `sitemap.xml`).
 
-1. **Owner authorization.** Do not enable Pages or run the deployment
-   workflow without it.
-2. Every blocking placeholder resolved (see below), so that
+Still required before the site can be called final:
+
+1. Every blocking placeholder resolved (see below), so that
    `python tools/check_site.py --release` exits 0.
-3. Legal review of `privacy.html`, `terms.html` and `data-deletion.html`.
+2. Legal review of `privacy.html`, `terms.html` and `data-deletion.html`.
    Until it is done these pages keep their draft banner and `noindex`.
    Removing either means editing `DRAFT_PAGES` / `NOINDEX_PAGES` in the
    checker deliberately, in the same change.
-4. Pages enabled by the owner: *Settings → Pages → Source: GitHub Actions*.
-5. The **Deploy to GitHub Pages (manual)** workflow started by hand from the
-   Actions tab, typing `PUBLISH` in the confirmation field. It re-runs the
-   checker in release mode and publishes only the site files (`*.html`,
-   `assets/`, `favicon.svg`, `robots.txt`, `sitemap.xml`).
 
-`pages.yml` must stay `workflow_dispatch`-only until the owner decides
-otherwise; the checker enforces this.
-
-Notes for the day the site goes live:
+Notes:
 
 - Canonical URLs, `og:url`, `sitemap.xml` and `robots.txt` assume
-  `https://dzstoredzd.github.io/math-treasures-site/`. If the address changes
+  `https://yousoft.site/math-treasures-site/`. If the address changes
   (custom domain), update `BASE_URL` in `tools/check_site.py` and those files
   together.
 - `robots.txt` is only honoured at the root of a host. On a project site
