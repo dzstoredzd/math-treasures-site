@@ -19,6 +19,8 @@ What is checked (see README.md for the reasons):
     are printed
   * sitemap.xml and robots.txt are consistent with the pages
   * SVG files contain no text, scripts or external references
+  * the only binary files are real app screenshots: PNG files in
+    assets/img/shots/, each one small and used by a page
   * text colour pairs from the stylesheet meet WCAG AA (4.5:1)
   * the Pages workflow is triggered only by push or workflow_dispatch
 """
@@ -55,6 +57,12 @@ REQUIRED_PAGES = [
 DRAFT_PAGES = ["privacy.html", "terms.html", "data-deletion.html"]
 # Pages that must never be indexed or listed in the sitemap.
 NOINDEX_PAGES = DRAFT_PAGES + ["404.html"]
+# The only binary files of the site: real, unedited captures of the app.
+# Anything else in the published tree must be a text format.
+SCREENSHOT_DIR = "assets/img/shots/"
+SCREENSHOT_MAX_BYTES = 200 * 1024
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
 # Pages of the primary navigation: each must mark itself with aria-current.
 NAV_PAGES = ["index.html", "features.html", "curriculum.html", "download.html", "faq.html", "support.html"]
 
@@ -640,6 +648,9 @@ def check_raw_sources() -> None:
     for path in site_files():
         rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
         ext = os.path.splitext(path)[1].lower()
+        if ext == ".png" and rel.startswith(SCREENSHOT_DIR):
+            check_screenshot(rel, path)
+            continue
         if ext not in allowed_ext:
             err(rel, f"unexpected file type in the published site ({ext or 'no extension'})")
             continue
@@ -656,6 +667,19 @@ def check_raw_sources() -> None:
             check_css(rel, path, source)
         if ext == ".svg":
             check_svg(rel, source)
+
+
+def check_screenshot(rel: str, path: str) -> None:
+    with open(path, "rb") as handle:
+        head = handle.read(len(PNG_SIGNATURE))
+    if head != PNG_SIGNATURE:
+        err(rel, "not a PNG file")
+    size = os.path.getsize(path)
+    if size > SCREENSHOT_MAX_BYTES:
+        err(rel, f"screenshot is {size // 1024} KB, above the {SCREENSHOT_MAX_BYTES // 1024} KB limit")
+    pages = [f for f in sorted(os.listdir(ROOT)) if f.endswith(".html")]
+    if not any(f'src="{rel}"' in read_text(os.path.join(ROOT, page)) for page in pages):
+        err(rel, "screenshot is not used by any page")
 
 
 def check_css(rel: str, path: str, source: str) -> None:

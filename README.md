@@ -114,7 +114,15 @@ The app lives in a separate **private** repository
 - The first playable version covers three missions and six skills. Do not
   describe planned content as available.
 - Screenshots and videos must be real captures from the app, without faces
-  or children's data. Until they exist, the labelled placeholder blocks stay.
+  or children's data. The screenshots in `assets/img/shots/` are unedited
+  captures of the development build on an Android emulator (November 2026),
+  only scaled down to 540 px wide; their caption says so, and says that the
+  art is temporary and the content a draft. Replace them when the app's look
+  changes. They are the only binary files of the site: the checker accepts
+  PNG files only in that folder, each under 200 KB and used by a page. The
+  video placeholder stays until a real gameplay video exists.
+- The labels on `features.html` ("in the first version" / "planned") must
+  match what the app build actually contains.
 - No price is published until the owner confirms it. No store link is added
   before the app is actually released.
 - The app links to the published privacy policy only after legal review, and
@@ -143,7 +151,6 @@ real content when it exists):
 
 | Key | Meaning | Pages |
 |---|---|---|
-| `screenshots` | Real screenshots from the app | index, features, download |
 | `gameplay-video` | Real gameplay video, self-hosted | features |
 | `store-link` | Store listing link | download |
 | `min-android-version` | Minimum supported Android version | download, faq |
