@@ -11,7 +11,7 @@ What is checked (see README.md for the reasons):
     exactly one <h1>, heading order, landmarks, skip link, shared nav/footer
   * links and assets: relative, existing targets, existing #fragments
   * nothing external: no remote scripts, styles, fonts, images, iframes,
-    forms; external <a> links only to EXTERNAL_LINK_ALLOWLIST (empty)
+    forms; external <a> links only to EXTERNAL_LINK_ALLOWLIST (support email)
   * legal drafts carry the noindex meta and the draft banner
   * forbidden phrases and patterns (store links, prices, official-status or
     compliance claims, testimonials, trackers)
@@ -75,7 +75,8 @@ FOOTER_REQUIRED_TEXT = ["قيد التطوير", "مشروع مستقل غير �
 
 # External <a href> targets that are allowed. Deliberately empty: add an
 # exact URL prefix here only after the owner has approved the link.
-EXTERNAL_LINK_ALLOWLIST: list[str] = []
+# The only external link is the support address supplied by the owner.
+EXTERNAL_LINK_ALLOWLIST: list[str] = ["mailto:younes.mimene@gmail.com"]
 
 # Placeholders that must be resolved before the site may be published.
 # The others describe things that honestly do not exist yet (the app is not
@@ -119,7 +120,6 @@ FORBIDDEN_RAW = [
     "cdn.jsdelivr",
     "cdnjs.",
     "unpkg.com",
-    "mailto:",
     "tel:",
     "wa.me/",
 ]

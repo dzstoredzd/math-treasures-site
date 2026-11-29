@@ -52,7 +52,7 @@ python tools/check_site.py --release  # additionally fails while blocking placeh
 The checker fails on, among other things: a missing `lang="ar"`/`dir="rtl"`,
 title, meta description, viewport or single `<h1>`; broken or non-relative
 internal links; any external script, style, font, image, iframe or form;
-external `<a>` links outside the allow-list (currently empty); a legal draft
+external `<a>` links outside the allow-list (only the support `mailto:` address); a legal draft
 without `noindex` or without its banner; forbidden content (store links,
 currency amounts, claims of ministry approval or legal compliance,
 testimonials, ratings, trackers); bracketed placeholder text that is not
@@ -135,10 +135,7 @@ Blocking (the release check fails while they remain):
 
 | Key | Meaning | Pages |
 |---|---|---|
-| `operator-name` | Identity of the party responsible for the app and site | privacy, terms |
-| `support-email` | Support contact address | support, privacy, terms, data-deletion |
 | `postal-address` | Postal address for correspondence | privacy |
-| `effective-date` | Effective date of each legal text | privacy, terms, data-deletion |
 | `governing-law` | Applicable law and jurisdiction (after legal review) | terms |
 | `liability-clause` | Limitation-of-liability clause (after legal review) | terms |
 | `deletion-path` | Exact steps inside the app's parent area | data-deletion |
