@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dzstoredzd.github.io/math-treasures-site/sitemap.xml
