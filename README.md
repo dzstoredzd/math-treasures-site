@@ -21,7 +21,7 @@ the support, privacy, terms and data-deletion pages.
 | `assets/img/*.svg`, `favicon.svg` | Original geometric decorations (no faces, no text, no copied artwork) |
 | `sitemap.xml`, `robots.txt`, `.nojekyll` | Metadata for the expected Pages URL |
 | `tools/check_site.py` | Static checker (Python standard library only) |
-| `.github/workflows/ci.yml` | Runs the checker on pushes and pull requests |
+| `.github/workflows/ci.yml` | Runs the checker; manual only (`workflow_dispatch`), never on push or pull request |
 | `.github/workflows/pages.yml` | Manual-only GitHub Pages deployment |
 
 Plain HTML, one CSS file, one small JS file. No framework, no build step, no
