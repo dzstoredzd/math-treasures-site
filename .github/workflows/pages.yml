@@ -1,0 +1,83 @@
+name: Deploy to GitHub Pages (manual)
+
+# PUBLICATION GATE — READ BEFORE EDITING
+#
+# This workflow publishes the site to GitHub Pages. It is triggered ONLY by
+# hand (workflow_dispatch). Do NOT add `push`, `pull_request`, `schedule` or
+# any other automatic trigger until the owner has explicitly authorized
+# publication. tools/check_site.py fails if another trigger is added here.
+#
+# Before the first run the owner must also:
+#   1. enable Pages for the repository (Settings > Pages > Source: GitHub Actions);
+#   2. resolve every blocking placeholder (operator identity, support contact,
+#      legal dates and clauses) - the release check below refuses to deploy
+#      while any of them remains;
+#   3. have the legal drafts reviewed, or accept publishing them as drafts
+#      (they stay noindex and keep their banner either way).
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type PUBLISH to confirm the owner has authorized publication'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicit confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "PUBLISH" ]; then
+            echo "::error::Publication not confirmed. Re-run and type PUBLISH only if the owner has authorized it."
+            exit 1
+          fi
+
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Check the site (release mode)
+        run: python tools/check_site.py --release
+
+      - name: Collect the published files
+        run: |
+          mkdir _site
+          cp ./*.html favicon.svg robots.txt sitemap.xml _site/
+          cp -r assets _site/assets
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

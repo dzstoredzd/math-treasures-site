@@ -1,0 +1,26 @@
+name: Site checks
+
+# Manual only (owner decision, 2026-11-29): GitHub Actions never runs
+# automatically in this project. Start it from the Actions tab or with
+# `gh workflow run "Site checks"`. The same checker is run locally before
+# every merge. This workflow never deploys anything.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Check the site
+        run: python tools/check_site.py

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <rect width="300" height="200" fill="#F3E3C3"/>
+  <rect x="42" y="28" width="216" height="144" fill="#FFF8E9"/>
+  <rect x="42" y="28" width="216" height="144" fill="#287D83" fill-opacity="0.16"/>
+  <path d="M60 28 V172 M78 28 V172 M96 28 V172 M114 28 V172 M132 28 V172 M150 28 V172 M168 28 V172 M186 28 V172 M204 28 V172 M222 28 V172 M240 28 V172 M42 46 H258 M42 64 H258 M42 82 H258 M42 100 H258 M42 118 H258 M42 136 H258 M42 154 H258" stroke="#287D83" stroke-opacity="0.5" stroke-width="1" fill="none"/>
+  <path d="M42 127 H177 V172" stroke="#287D83" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <path d="M87 56 L91.98 60.98 L99.02 60.98 L99.02 68.02 L104 73 L99.02 77.98 L99.02 85.02 L91.98 85.02 L87 90 L82.02 85.02 L74.98 85.02 L74.98 77.98 L70 73 L74.98 68.02 L74.98 60.98 L82.02 60.98 Z" fill="#1E6166"/>
+  <path d="M90.58 64.36 L92.06 67.94 L95.64 69.42 L94.16 73 L95.64 76.58 L92.06 78.06 L90.58 81.64 L87 80.16 L83.42 81.64 L81.94 78.06 L78.36 76.58 L79.84 73 L78.36 69.42 L81.94 67.94 L83.42 64.36 L87 65.84 Z" fill="#287D83"/>
+  <circle cx="87" cy="73" r="3" fill="#B56B47"/>
+  <path d="M213 42 L216.81 45.81 L222.19 45.81 L222.19 51.19 L226 55 L222.19 58.81 L222.19 64.19 L216.81 64.19 L213 68 L209.19 64.19 L203.81 64.19 L203.81 58.81 L200 55 L203.81 51.19 L203.81 45.81 L209.19 45.81 Z" fill="#1E6166"/>
+  <path d="M215.74 48.39 L216.87 51.13 L219.61 52.26 L218.47 55 L219.61 57.74 L216.87 58.87 L215.74 61.61 L213 60.47 L210.26 61.61 L209.13 58.87 L206.39 57.74 L207.53 55 L206.39 52.26 L209.13 51.13 L210.26 48.39 L213 49.53 Z" fill="#287D83"/>
+  <circle cx="213" cy="55" r="3" fill="#B56B47"/>
+  <path d="M222 120 L226.69 124.69 L233.31 124.69 L233.31 131.31 L238 136 L233.31 140.69 L233.31 147.31 L226.69 147.31 L222 152 L217.31 147.31 L210.69 147.31 L210.69 140.69 L206 136 L210.69 131.31 L210.69 124.69 L217.31 124.69 Z" fill="#1E6166"/>
+  <path d="M225.37 127.87 L226.76 131.24 L230.13 132.63 L228.74 136 L230.13 139.37 L226.76 140.76 L225.37 144.13 L222 142.74 L218.63 144.13 L217.24 140.76 L213.87 139.37 L215.26 136 L213.87 132.63 L217.24 131.24 L218.63 127.87 L222 129.26 Z" fill="#287D83"/>
+  <circle cx="222" cy="136" r="3" fill="#B56B47"/>
+  <rect x="42" y="28" width="216" height="144" fill="none" stroke="#8C4A2B" stroke-width="4"/>
+  <rect x="38.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="56.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="56.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="74.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="74.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="92.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="92.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="110.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="110.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="128.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="128.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="146.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="146.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="164.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="164.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="182.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="182.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="200.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="200.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="218.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="218.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="236.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="236.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="24.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="168.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="42.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="42.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="60.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="60.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="78.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="78.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="96.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="96.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="114.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="114.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="132.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="132.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="38.5" y="150.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+  <rect x="254.5" y="150.5" width="7" height="7" rx="1.5" fill="#243C54"/>
+</svg>
