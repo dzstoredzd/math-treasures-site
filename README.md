@@ -5,8 +5,10 @@ offline-first maths adventure game for Algerian Grade 5 primary pupils.
 It presents the product honestly, summarises the curriculum scope, and hosts
 the support, privacy, terms and data-deletion pages.
 
-> **Status: pre-launch site, published on GitHub Pages** (authorized by the
-> owner on 2026-11-29). The app itself is not publicly released yet.
+> **Status: launch site, published on GitHub Pages** (authorized by the
+> owner on 2026-11-29). The app's first release is on Google Play (Algeria);
+> every page says so and still states that the content is a draft that no
+> teacher has reviewed.
 > Since 2026-11-30 the privacy, terms and data-deletion pages are the current
 > policy (indexable, no draft banner). One placeholder (the gameplay video)
 > is still visible; see the list at the end of this file.
@@ -167,9 +169,9 @@ Resolved on 2026-11-30: `store-link` (Google Play page), `min-android-version`
 paragraph of the data-deletion page (the app does not opt out of Android
 backup).
 
-The screenshots `home.png` (used on index, features and download) still show
-the app's old «نسخة تطوير» banner; recapture it when the banner is gone. Its
-alt text and the shots caption describe the capture as it is.
+`home.png` (used on index, features and download) was recaptured on
+2026-11-30 from the 0.1.0 (2) release build on an Android 15 emulator; it
+shows the adventure-map home screen without the old «نسخة تطوير» banner.
 
 ## Rights
 
