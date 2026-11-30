@@ -6,16 +6,17 @@ It presents the product honestly, summarises the curriculum scope, and hosts
 the support, privacy, terms and data-deletion pages.
 
 > **Status: pre-launch site, published on GitHub Pages** (authorized by the
-> owner on 2026-11-29). The app itself is in development and is not released.
-> The legal pages are drafts (`noindex`, draft banner) and several
-> placeholders are still visible; see the list at the end of this file.
+> owner on 2026-11-29). The app itself is not publicly released yet.
+> Since 2026-11-30 the privacy, terms and data-deletion pages are the current
+> policy (indexable, no draft banner). One placeholder (the gameplay video)
+> is still visible; see the list at the end of this file.
 
 ## What is in this repository
 
 | Path | Purpose |
 |---|---|
-| `index.html`, `features.html`, `curriculum.html`, `download.html`, `faq.html`, `support.html` | Public pages (indexable once published) |
-| `privacy.html`, `terms.html`, `data-deletion.html` | Legal **drafts**: `noindex`, each with a visible draft banner |
+| `index.html`, `features.html`, `curriculum.html`, `download.html`, `faq.html`, `support.html` | Public pages (indexable) |
+| `privacy.html`, `terms.html`, `data-deletion.html` | Privacy policy, terms of use, data deletion: the current policy (indexable, in the sitemap) |
 | `404.html` | Not-found page (`noindex`) |
 | `assets/css/site.css` | The only stylesheet (system font stack, no web fonts) |
 | `assets/js/site.js` | Mobile navigation toggle only; the site works without JavaScript |
@@ -52,8 +53,9 @@ python tools/check_site.py --release  # additionally fails while blocking placeh
 The checker fails on, among other things: a missing `lang="ar"`/`dir="rtl"`,
 title, meta description, viewport or single `<h1>`; broken or non-relative
 internal links; any external script, style, font, image, iframe or form;
-external `<a>` links outside the allow-list (only the support `mailto:` address); a legal draft
-without `noindex` or without its banner; forbidden content (store links,
+external `<a>` links outside the allow-list (the support `mailto:` address
+and the app's exact Google Play URL); a legal-draft banner on a page not
+listed in `DRAFT_PAGES` (now empty); forbidden content (any other store link,
 currency amounts, claims of ministry approval or legal compliance,
 testimonials, ratings, trackers); bracketed placeholder text that is not
 marked with `data-placeholder`; sitemap entries that do not match the pages;
@@ -74,14 +76,14 @@ runs `tools/check_site.py` first and deploys nothing if the checker fails. Only
 the site files are published (`*.html`, `assets/`, `favicon.svg`,
 `robots.txt`, `sitemap.xml`).
 
-Still required before the site can be called final:
+Before every merge to `main`, `python tools/check_site.py --release` must
+exit 0 (no blocking placeholder left).
 
-1. Every blocking placeholder resolved (see below), so that
-   `python tools/check_site.py --release` exits 0.
-2. Legal review of `privacy.html`, `terms.html` and `data-deletion.html`.
-   Until it is done these pages keep their draft banner and `noindex`.
-   Removing either means editing `DRAFT_PAGES` / `NOINDEX_PAGES` in the
-   checker deliberately, in the same change.
+The legal pages were published as the current policy on 2026-11-30 at the
+owner's request (dated 30 November 2026). They were not reviewed by a
+lawyer; the pages do not claim otherwise. Putting a page back into draft
+means adding it to `DRAFT_PAGES` in the checker and restoring its banner and
+`noindex` in the same change.
 
 Notes:
 
@@ -90,8 +92,8 @@ Notes:
   (custom domain), update `BASE_URL` in `tools/check_site.py` and those files
   together.
 - `robots.txt` is only honoured at the root of a host. On a project site
-  under a sub-path, crawlers ignore it; the `noindex` meta tags are what
-  keeps the drafts out of search results.
+  under a sub-path, crawlers ignore it; the `noindex` meta tag is what
+  keeps `404.html` out of search results.
 - `404.html` uses relative links like every other page. GitHub Pages also
   serves it for missing URLs in deeper paths (`/math-treasures-site/a/b`),
   where those relative references do not resolve. The site has no
@@ -123,13 +125,21 @@ The app lives in a separate **private** repository
   video placeholder stays until a real gameplay video exists.
 - The labels on `features.html` ("in the first version" / "planned") must
   match what the app build actually contains.
-- No price is published until the owner confirms it. No store link is added
-  before the app is actually released.
-- The app links to the published privacy policy only after legal review, and
-  the privacy, terms and data-deletion pages must keep describing what the
-  shipped app actually does (local nickname, on-device progress, parent
-  export/delete, no account, no ads, no analytics in the child area). Update
-  them **before** purchases, subscriptions or sync are added to the app.
+- Price: free (owner, 2026-11-30). Store link: the app's Google Play page
+  (`https://play.google.com/store/apps/details?id=com.yousoft.math_treasures`),
+  added on 2026-11-30 at the owner's request and labelled on `download.html`
+  as working once the app is published. It is the only store URL the checker
+  accepts.
+- The privacy, terms and data-deletion pages must keep describing what the
+  shipped app actually does. As of 2026-11-30 (app 0.1.0, schema v2): no
+  INTERNET permission, no account, no ads, no analytics or third-party SDK
+  sending data; everything in one on-device SQLite file (optional nickname,
+  hat/bag/outfit, attempts, mission progress, mastery, coin ledger and coin
+  shop purchases, device settings, parent PIN as salt + SHA-256); weekly
+  report computed on the device; export as copyable text; "delete all" in
+  parent area → privacy and data; Android system backup is not disabled
+  (`allowBackup` left at its default). Update the pages **before** real-money
+  purchases, subscriptions, sync or PIN recovery change any of this.
 - No testimonials, ratings, user counts, awards or endorsements unless they
   are real and documented.
 
@@ -141,8 +151,7 @@ an element with a `data-placeholder` attribute. List them with
 
 Blocking: none left. Postal address was dropped (contact is by email only),
 and the governing-law, liability and deletion wording follow the owner's
-existing Doukkany site. The legal pages are still unreviewed drafts and keep
-their banner and `noindex`. The in-app deletion path written on
+existing Doukkany site. The in-app deletion path written on
 `data-deletion.html` (parent area → privacy and data → delete all data) must
 be kept identical to the app.
 
@@ -152,13 +161,15 @@ real content when it exists):
 | Key | Meaning | Pages |
 |---|---|---|
 | `gameplay-video` | Real gameplay video, self-hosted | features |
-| `store-link` | Store listing link | download |
-| `min-android-version` | Minimum supported Android version | download, faq |
-| `price` | Price of the full content | download |
 
-Also open before publication: the data-deletion draft states that the effect
-of the device's system backup on app data has not been verified yet; confirm
-the app's behaviour and update that paragraph.
+Resolved on 2026-11-30: `store-link` (Google Play page), `min-android-version`
+(Android 7.0 or later, minSdk 24), `price` (free), and the system-backup
+paragraph of the data-deletion page (the app does not opt out of Android
+backup).
+
+The screenshots `home.png` (used on index, features and download) still show
+the app's old «نسخة تطوير» banner; recapture it when the banner is gone. Its
+alt text and the shots caption describe the capture as it is.
 
 ## Rights
 

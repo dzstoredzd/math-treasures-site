@@ -2,9 +2,8 @@ name: Deploy to GitHub Pages
 
 # The owner authorized publication and enabled Pages on 2026-11-29.
 # The site is deployed on every push to `main` and can also be started by
-# hand. It is a pre-launch site: the legal pages stay drafts (banner +
-# noindex) and the remaining placeholders stay visible until the owner
-# supplies the operator identity, support contact and legal clauses.
+# hand. It is a pre-launch site; since 2026-11-30 the legal pages are the
+# current policy (indexable, no draft banner).
 # The checker runs before every deployment and blocks it on any failure.
 on:
   push:

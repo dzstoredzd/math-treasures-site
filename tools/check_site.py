@@ -12,7 +12,8 @@ What is checked (see README.md for the reasons):
   * links and assets: relative, existing targets, existing #fragments
   * nothing external: no remote scripts, styles, fonts, images, iframes,
     forms; external <a> links only to EXTERNAL_LINK_ALLOWLIST (support email)
-  * legal drafts carry the noindex meta and the draft banner
+    and EXTERNAL_LINK_EXACT (the app's Google Play page)
+  * no page carries the legal-draft banner unless listed in DRAFT_PAGES
   * forbidden phrases and patterns (store links, prices, official-status or
     compliance claims, testimonials, trackers)
   * every placeholder is marked with data-placeholder; the remaining ones
@@ -53,8 +54,10 @@ REQUIRED_PAGES = [
     "data-deletion.html",
     "404.html",
 ]
-# Legal drafts: must be noindex and show the draft banner.
-DRAFT_PAGES = ["privacy.html", "terms.html", "data-deletion.html"]
+# Legal drafts: must be noindex and show the draft banner. Empty since
+# 2026-11-30: the owner published privacy, terms and data deletion as the
+# current policy (indexable, listed in the sitemap).
+DRAFT_PAGES: list[str] = []
 # Pages that must never be indexed or listed in the sitemap.
 NOINDEX_PAGES = DRAFT_PAGES + ["404.html"]
 # The only binary files of the site: real, unedited captures of the app.
@@ -81,10 +84,15 @@ REQUIRED_FILES = [
 DRAFT_BANNER_TEXT = "مسودة غير نهائية — لم تراجع قانونياً بعد"
 FOOTER_REQUIRED_TEXT = ["قيد التطوير", "مشروع مستقل غير تابع لوزارة التربية الوطنية"]
 
-# External <a href> targets that are allowed. Deliberately empty: add an
-# exact URL prefix here only after the owner has approved the link.
-# The only external link is the support address supplied by the owner.
+# External <a href> targets that are allowed. Add an entry only after the
+# owner has approved the link.
+# Prefixes: the support address supplied by the owner.
 EXTERNAL_LINK_ALLOWLIST: list[str] = ["mailto:younes.mimene@gmail.com"]
+# Exact URLs: the app's Google Play page (owner decision, 2026-11-30). It is
+# the only store URL allowed anywhere in the site; every other store link
+# is still caught by FORBIDDEN_RAW.
+STORE_URL = "https://play.google.com/store/apps/details?id=com.yousoft.math_treasures"
+EXTERNAL_LINK_EXACT: list[str] = [STORE_URL]
 
 # Placeholders that must be resolved before the site may be published.
 # The others describe things that honestly do not exist yet (the app is not
@@ -424,7 +432,9 @@ def check_reference(page_name: str, pages: dict[str, Page], tag: str, attr: str,
 
     if is_external(value):
         if tag == "a":
-            if not any(value.startswith(prefix) for prefix in EXTERNAL_LINK_ALLOWLIST):
+            if value not in EXTERNAL_LINK_EXACT and not any(
+                value.startswith(prefix) for prefix in EXTERNAL_LINK_ALLOWLIST
+            ):
                 err(where, f"external link not in the allow-list: {label}")
         else:
             err(where, f"external resource is not allowed: {label}")
@@ -655,7 +665,9 @@ def check_raw_sources() -> None:
             err(rel, f"unexpected file type in the published site ({ext or 'no extension'})")
             continue
         source = read_text(path)
-        lowered = source.lower()
+        # The approved store URL is removed first, so that any other store
+        # link (or a variant of this one) is still reported.
+        lowered = re.sub(re.escape(STORE_URL.lower()) + r"(?![\w.&=%-])", "", source.lower())
         for needle in FORBIDDEN_RAW:
             if needle.lower() in lowered:
                 err(rel, f"forbidden pattern in source: {needle}")
