@@ -7,8 +7,9 @@ the support, privacy, terms and data-deletion pages.
 
 > **Status: launch site, published on GitHub Pages** (authorized by the
 > owner on 2026-11-29). The app's first release is on Google Play (Algeria);
-> every page says so and still states that the content is a draft that no
-> teacher has reviewed.
+> every page says so and states that it is a helper application: the content
+> is reviewed by the app team (2026-12-01), follows the Grade 5 programme, does
+> not follow the textbook pages, and has not been reviewed by a teacher.
 > Since 2026-11-30 the privacy, terms and data-deletion pages are the current
 > policy (indexable, no draft banner). One placeholder (the gameplay video)
 > is still visible; see the list at the end of this file.
@@ -110,18 +111,19 @@ The app lives in a separate **private** repository
 - No app source code, internal documents, internal identifiers or design
   documents are copied here.
 - Curriculum wording must mirror the app's content status. Today: the
-  content follows, as a provisional baseline, the Ministry of National
-  Education's 2022–2023 annual plan for Grade 5 mathematics; it is a draft
-  pending review by a teacher and verification against the current school
-  year's textbook; the project is independent and not endorsed by the
-  ministry. Change the site only after the status changes in the app.
+  app is a helper application whose content follows the Ministry of
+  National Education's 2022–2023 annual plan for Grade 5 mathematics; the
+  app team reviewed it; it does not follow the textbook pages and no teacher
+  reviewed it; the project is independent and not endorsed by the
+  ministry. The store build may still show «مسودة» chips until the next
+  release. Change the site only after the status changes in the app.
 - The first playable version covers three missions and six skills. Do not
   describe planned content as available.
 - Screenshots and videos must be real captures from the app, without faces
   or children's data. The screenshots in `assets/img/shots/` are unedited
   captures of the development build on an Android emulator (November 2026),
   only scaled down to 540 px wide; their caption says so, and says that the
-  art is temporary and the content a draft. Replace them when the app's look
+  art is temporary. Replace them when the app's look
   changes. They are the only binary files of the site: the checker accepts
   PNG files only in that folder, each under 200 KB and used by a page. The
   video placeholder stays until a real gameplay video exists.
