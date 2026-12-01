@@ -82,7 +82,7 @@ REQUIRED_FILES = [
 ]
 
 DRAFT_BANNER_TEXT = "مسودة غير نهائية — لم تراجع قانونياً بعد"
-FOOTER_REQUIRED_TEXT = ["الإصدار الأول متوفر على Google Play", "مشروع مستقل غير تابع لوزارة التربية الوطنية"]
+FOOTER_REQUIRED_TEXT = ["الإصدار الأول قيد مراجعة Google Play", "مشروع مستقل غير تابع لوزارة التربية الوطنية"]
 
 # External <a href> targets that are allowed. Add an entry only after the
 # owner has approved the link.
