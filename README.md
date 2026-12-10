@@ -6,7 +6,7 @@ It presents the product honestly, summarises the curriculum scope, and hosts
 the support, privacy, terms and data-deletion pages.
 
 > **Status: launch site, published on GitHub Pages** (authorized by the
-> owner on 2026-11-29). The app's first release is on Google Play (Algeria);
+> owner on 2026-11-29). The app is on Google Play (live since 2026-12-07);
 > every page says so and states that it is a helper application: the content
 > is reviewed by the app team (2026-12-01), follows the Grade 5 programme, does
 > not follow the textbook pages, and has not been reviewed by a teacher.
@@ -129,7 +129,8 @@ The app lives in a separate **private** repository
   video placeholder stays until a real gameplay video exists.
 - The labels on `features.html` ("in the first version" / "planned") must
   match what the app build actually contains.
-- Price: free (owner, 2026-11-30). Store link: the app's Google Play page
+- Price: free download; from app 0.4.0 the R02 region is free and the rest
+  opens with an activation code (owner, 2026-12-07). No amount on the site. Store link: the app's Google Play page
   (`https://play.google.com/store/apps/details?id=com.yousoft.math_treasures`),
   added on 2026-11-30 at the owner's request and labelled on `download.html`
   as working once the app is published. It is the only store URL the checker
